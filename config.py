@@ -17,7 +17,7 @@ CONFIG = {
     # ============================================================
     # "polygon" | "norgate" | "yahoo" | "csv"
     # polygon_api_secret_name: name of the env-var / .env key that holds the key.
-    "data_provider": "polygon",
+    "data_provider": "yahoo",
     "polygon_api_secret_name": "POLYGON_API_KEY",
     # Retries (exponential backoff, honours Retry-After) on HTTP 429/5xx per request. 0 = off.
     "polygon_max_retries": 5,
@@ -58,7 +58,11 @@ CONFIG = {
     "benchmark_symbol": "SPY",
     "comparison_tickers": [
         {"symbol": "SPY",   "role": "both"},
-        {"symbol": "QQQ",   "role": "benchmark"},
+        {"symbol": "QQQ",   "role": "both"},
+        {"symbol": "EFA",   "role": "dependency"},
+        {"symbol": "EEM",   "role": "dependency"},
+        {"symbol": "GLD",   "role": "dependency"},
+        {"symbol": "SHY",   "role": "dependency"},
         {"symbol": "I:VIX", "role": "dependency"},
         {"symbol": "I:TNX", "role": "dependency"},
     ],
@@ -91,13 +95,13 @@ CONFIG = {
     # Norgate watchlist:      {"My WL": "norgate:WatchlistName"}
     "min_bars_required": 200,
     "portfolios": {
-        "My Symbols": ["AAPL"],
+        "Pay the Bills": ["SPY", "QQQ", "EFA", "EEM", "GLD", "SHY"],
     },
 
     # ============================================================
     # SECTION 8: ALLOCATION & EXECUTION
     # ============================================================
-    "allocation_per_trade": 0.10,   # fraction of equity per position
+    "allocation_per_trade": 0.50,   # half of equity per fund; the strategy holds two
     "max_pct_adv": 0.05,            # max order size as % of 20-day avg daily volume
     "execution_time": "open",       # "open" = next-day open fill
     "roc_thresholds": [0.0, 0.5],
@@ -149,7 +153,7 @@ CONFIG = {
     # ============================================================
     # "all" = run every registered plugin.
     # Or a list of exact names: ["RSI Mean Reversion (14/30)", "MACD Crossover"]
-    "strategies": "all",
+    "strategies": ["Pay the Bills (Strongest Two)"],
 
     # ============================================================
     # SECTION 15: SENSITIVITY SWEEP
